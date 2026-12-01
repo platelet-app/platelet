@@ -1,3 +1,22 @@
+
 {
-    "adminRoleNames": []
+    "adminRoleNames": [
+        "PlateletCdkStack-dev-CR-2-DeleteUserStepFunctionCle-gyHAf4WzLRxi",
+        "PlateletCdkStack-dev-CR-2-UserTakeOutDataStepFuncti-XQJk79MsZRc3",
+        "PlateletCdkStack-dev-CR-2-DeleteUserStepFunctionDel-130xZ3afWxKY",
+        "PlateletCdkStack-dev-CR-2-DeleteUserStepFunctionDel-zcspLaBl4wvl",
+        "PlateletCdkStack-dev-CR-2-DeleteUserStepFunctionCle-0bhvmmDbUOMQ",
+        "PlateletCdkStack-dev-CR-2-CypressTestRoleCypressRol-5pGG88kq4upn",
+        "PlateletCdkStack-dev-CR-2-UserTakeOutDataStepFuncti-hwEC9QAAUQiZ",
+        "PlateletCdkStack-dev-CR-2-DeleteUserStepFunctionDel-p2z8BV8ddNXa",
+        "PlateletCdkStack-dev-CR-2-UserTakeOutDataStepFuncti-S99vpHnN7VJy",
+        "PlateletCdkStack-dev-CR-2-UserTakeOutDataStepFuncti-1099wGkcjjhC",
+        "PlateletCdkStack-dev-CR-2-DeleteUserStepFunctionDel-IMX3LyMTdhCO",
+        "PlateletCdkStack-dev-CR-2-RegisterTenantFunctionReg-XLxk3Tmebjy0",
+        "PlateletCdkStack-dev-CR-2-DeleteUserStepFunctionGet-ylxEX1TPbTif",
+        "PlateletCdkStack-dev-CR-2-ScheduledConstructCreateS-Cniwzwy6nLuq",
+        "PlateletCdkStack-dev-CR-2-UserTakeOutDataStepFuncti-FBlL6FEZjm5U",
+        "PlateletCdkStack-dev-CR-2-DeleteUserStepFunctionGet-runVHFW4D7YZ",
+    ]
 }
+
