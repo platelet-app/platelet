@@ -1,0 +1,27 @@
+{
+  "PlateletCdkStack-dev-279": {
+    "DeleteUserStepFunctionAdminRoleNamesCleanPossibleRiderResponsibilitiesRoleOutputEA36E749": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-DeleteUserStepFunctionClea-3mYqObwBsgaJ",
+    "UserTakeOutDataStepFunctionAdminRoleNamesFinishAndSendUserTakeOutDataFunctionRole8AD3B0AE": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-UserTakeOutDataStepFunctio-lxCqAkx0oGWB",
+    "DeleteUserStepFunctionAdminRoleNamesDeleteAssignmentsRoleOutputDED2519D": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-DeleteUserStepFunctionDele-vaFg60DQfs2i",
+    "UserTakeOutDataStepFunctionTakeOutUserDataStateMachineArnOutput4A1A2335": "arn:aws:states:eu-west-1:356117015333:stateMachine:UserTakeOutDataStepFunctionUserTakeOutDataStateMachineCC811049-BvuzzJ8FkK95",
+    "DeleteUserStepFunctionAdminRoleNamesDeleteUserRoleOutput63648324": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-DeleteUserStepFunctionDele-MW8yImkL7gKQ",
+    "DeleteUserStepFunctionAdminRoleNamesCleanVehicleAssignmentsRoleOutputA3127A3E": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-DeleteUserStepFunctionClea-OvPvV9EUnoQE",
+    "DeleteUserStepFunctionDeleteUserStateMachineArnOutput4A7B42BD": "arn:aws:states:eu-west-1:356117015333:stateMachine:DeleteUserStepFunctionDeleteUserStateMachine9FDD566C-dXRG8mekEE3K",
+    "CypressTestRoleAdminRoleNamesCypressTestRoleOutput7726BF9A": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-CypressTestRoleCypressRole-CMPau5Z04WxR",
+    "UserTakeOutDataStepFunctionAdminRoleNamesGetUserAssignmentsTakeOutRoleOutputECEC4C91": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-UserTakeOutDataStepFunctio-7oCLeMCTfVj7",
+    "DeleteUserStepFunctionAdminRoleNamesDeleteCommentsRoleOutput188575E3": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-DeleteUserStepFunctionDele-WP2QnSv9K0YR",
+    "UserTakeOutDataStepFunctionAdminRoleNamesGetUserCommentsTakeOutRoleOutput5C48A03F": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-UserTakeOutDataStepFunctio-NpFNMqK6FGFa",
+    "UserTakeOutDataStepFunctionAdminRoleNamesGetUserPossibleRiderResponsibilitiesTakeOutRoleOutput433C4E71": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-UserTakeOutDataStepFunctio-0AtOqkBHisCD",
+    "DeleteUserStepFunctionAdminRoleNamesDeleteUserOnFailure70403893": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-DeleteUserStepFunctionDele-XlIQYOCpu6Lc",
+    "RegisterTenantFunctionAdminRoleNamesRegisterTenantE5A4E576": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-RegisterTenantFunctionRegi-uC3FPhnc4nSN",
+    "SSMParamsDomainNameSSMParamArnOutputC677DD29": "arn:aws:ssm:eu-west-1:356117015333:parameter/platelet-supporting-cdk/seka/DomainName",
+    "UserTakeOutDataStepFunctionTakeOutUserDataStateMachineArnSSMParamArnOutputC7B31224": "arn:aws:ssm:eu-west-1:356117015333:parameter/platelet-supporting-cdk/seka/UserTakeOutDataStateMachineArn",
+    "SSMParamsFromEmailSSMParamArnOutput0E6252C8": "arn:aws:ssm:eu-west-1:356117015333:parameter/platelet-supporting-cdk/seka/FromEmail",
+    "DeleteUserStepFunctionAdminRoleNamesGetUserCommentsRoleOutput10C95741": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-DeleteUserStepFunctionGetU-ZCSy5wmaygGm",
+    "ScheduledConstructAdminRoleNamesCreateScheduledTasks7CCA7117": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-ScheduledConstructCreateSc-QlXFVRpq8bxR",
+    "DeleteUserStepFunctionDeleteUserStateMachineArnSSMParamArnOutputE41AA62D": "arn:aws:ssm:eu-west-1:356117015333:parameter/platelet-supporting-cdk/seka/DeleteUserStateMachineArn",
+    "UserTakeOutDataStepFunctionAdminRoleNamesGetUserVehicleAssignmentsTakeOutRoleOutput3FF5BDCC": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-UserTakeOutDataStepFunctio-WRGyo0KEscyU",
+    "DeleteUserStepFunctionAdminRoleNamesGetUserAssignmentsRoleOutput66CFDCC7": "arn:aws:iam::356117015333:role/PlateletCdkStack-dev-279-DeleteUserStepFunctionGetU-5zHPFQrZZNYN",
+    "SESEmailIdentityArn": "arn:aws:ses:eu-west-1:356117015333:identity/platelet-soft.com"
+  }
+}

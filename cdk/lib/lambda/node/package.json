@@ -19,6 +19,7 @@
         "build-delete-user-on-failure": "cd DeleteUserOnFailure && npm run build",
         "build-register-tenant": "cd RegisterTenant && npm run build",
         "build-create-scheduled-tasks": "cd CreateScheduledTasks && npm run build",
+        "build-migrate-location-records-to-details": "cd MigrateLocationRecordsToDetails && npm run build && npm run test",
         "package": "npm-run-all pk-*",
         "pk-get-user-comments": "cd GetUserComments && npm run package",
         "pk-get-user-assignments": "cd GetUserAssignments && npm run package",
@@ -34,7 +35,8 @@
         "pk-send-take-out-data": "cd SendTakeOutData && npm run package",
         "pk-delete-user-on-failure": "cd DeleteUserOnFailure && npm run package",
         "pk-register-tenant": "cd RegisterTenant && npm run package",
-        "pk-create-scheduled-tasks": "cd CreateScheduledTasks && npm run package"
+        "pk-create-scheduled-tasks": "cd CreateScheduledTasks && npm run package",
+        "pk-migrate-location-records-to-details": "cd MigrateLocationRecordsToDetails && npm run package"
     },
     "keywords": [],
     "author": "",
