@@ -1,0 +1,1336 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`MigrateLocationRecordsToDetails migrate tasks and scheduled tasks 1`] = `
+[
+  [
+    {
+      "query": "
+    query ListTasks($limit: Int, $nextToken: String) {
+        listTasks(limit: $limit, nextToken: $nextToken) {
+            items {
+                
+    id
+    _version
+    _deleted
+    pickUpLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+    dropOffLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+    establishmentLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+
+            }
+            nextToken
+        }
+    }
+",
+      "variables": {
+        "limit": 1000,
+        "nextToken": null,
+      },
+    },
+    "https://api.example.com/graphql",
+  ],
+  [
+    {
+      "query": "
+    query ListTasks($limit: Int, $nextToken: String) {
+        listTasks(limit: $limit, nextToken: $nextToken) {
+            items {
+                
+    id
+    _version
+    _deleted
+    pickUpLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+    dropOffLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+    establishmentLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+
+            }
+            nextToken
+        }
+    }
+",
+      "variables": {
+        "limit": 1000,
+        "nextToken": "token",
+      },
+    },
+    "https://api.example.com/graphql",
+  ],
+  [
+    {
+      "query": "mutation UpdateTask(
+  $input: UpdateTaskInput!
+  $condition: ModelTaskConditionInput
+) {
+  updateTask(input: $input, condition: $condition) {
+    id
+    tenantId
+    createdAt
+    createdBy {
+      id
+      username
+      cognitoId
+      tenantId
+      isPrimaryAdmin
+      displayName
+      name
+      roles
+      dateOfBirth
+      riderResponsibility
+      disabled
+      isBeingDeleted
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      __typename
+    }
+    dateCreated
+    dateCompleted
+    timeOfCall
+    timePickedUp
+    timePickedUpSenderName
+    timeDroppedOff
+    timeDroppedOffRecipientName
+    timeCancelled
+    timeRejected
+    timeRiderHome
+    requesterContact {
+      name
+      telephoneNumber
+      mobileNumber
+      emailAddress
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      __typename
+    }
+    pickUpLocationId
+    dropOffLocationId
+    establishmentLocationId
+    pickUpLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    dropOffLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    establishmentLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    pickUpLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    dropOffLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    establishmentLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    riderResponsibility
+    assignees {
+      nextToken
+      startedAt
+      __typename
+    }
+    priority
+    deliverables {
+      nextToken
+      startedAt
+      __typename
+    }
+    comments {
+      nextToken
+      startedAt
+      __typename
+    }
+    status
+    isRiderUsingOwnVehicle
+    archived
+    pickUpSchedule {
+      relation
+      timePrimary
+      timeSecondary
+      __typename
+    }
+    dropOffSchedule {
+      relation
+      timePrimary
+      timeSecondary
+      __typename
+    }
+    updatedAt
+    _version
+    _deleted
+    _lastChangedAt
+    userCreatedTasksId
+    __typename
+  }
+}
+",
+      "variables": {
+        "input": {
+          "_version": 1,
+          "dropOffLocationDetails": {
+            "contact": null,
+            "line1": "line2",
+            "name": "drop off",
+            "town": "town",
+          },
+          "establishmentLocationDetails": null,
+          "id": "task1",
+          "pickUpLocationDetails": {
+            "contact": {
+              "name": "contact name",
+              "telephoneNumber": "01234",
+            },
+            "googleMapsPlaceId": "placeId",
+            "line1": "line1",
+            "name": "pick up",
+            "postcode": "postcode",
+          },
+        },
+      },
+    },
+    "https://api.example.com/graphql",
+  ],
+  [
+    {
+      "query": "mutation UpdateTask(
+  $input: UpdateTaskInput!
+  $condition: ModelTaskConditionInput
+) {
+  updateTask(input: $input, condition: $condition) {
+    id
+    tenantId
+    createdAt
+    createdBy {
+      id
+      username
+      cognitoId
+      tenantId
+      isPrimaryAdmin
+      displayName
+      name
+      roles
+      dateOfBirth
+      riderResponsibility
+      disabled
+      isBeingDeleted
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      __typename
+    }
+    dateCreated
+    dateCompleted
+    timeOfCall
+    timePickedUp
+    timePickedUpSenderName
+    timeDroppedOff
+    timeDroppedOffRecipientName
+    timeCancelled
+    timeRejected
+    timeRiderHome
+    requesterContact {
+      name
+      telephoneNumber
+      mobileNumber
+      emailAddress
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      __typename
+    }
+    pickUpLocationId
+    dropOffLocationId
+    establishmentLocationId
+    pickUpLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    dropOffLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    establishmentLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    pickUpLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    dropOffLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    establishmentLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    riderResponsibility
+    assignees {
+      nextToken
+      startedAt
+      __typename
+    }
+    priority
+    deliverables {
+      nextToken
+      startedAt
+      __typename
+    }
+    comments {
+      nextToken
+      startedAt
+      __typename
+    }
+    status
+    isRiderUsingOwnVehicle
+    archived
+    pickUpSchedule {
+      relation
+      timePrimary
+      timeSecondary
+      __typename
+    }
+    dropOffSchedule {
+      relation
+      timePrimary
+      timeSecondary
+      __typename
+    }
+    updatedAt
+    _version
+    _deleted
+    _lastChangedAt
+    userCreatedTasksId
+    __typename
+  }
+}
+",
+      "variables": {
+        "input": {
+          "_version": 3,
+          "dropOffLocationDetails": null,
+          "establishmentLocationDetails": null,
+          "id": "task2",
+          "pickUpLocationDetails": {
+            "contact": {
+              "name": "contact name",
+              "telephoneNumber": "01234",
+            },
+            "googleMapsPlaceId": "placeId",
+            "line1": "line1",
+            "name": "pick up",
+            "postcode": "postcode",
+          },
+        },
+      },
+    },
+    "https://api.example.com/graphql",
+  ],
+  [
+    {
+      "query": "mutation UpdateTask(
+  $input: UpdateTaskInput!
+  $condition: ModelTaskConditionInput
+) {
+  updateTask(input: $input, condition: $condition) {
+    id
+    tenantId
+    createdAt
+    createdBy {
+      id
+      username
+      cognitoId
+      tenantId
+      isPrimaryAdmin
+      displayName
+      name
+      roles
+      dateOfBirth
+      riderResponsibility
+      disabled
+      isBeingDeleted
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      __typename
+    }
+    dateCreated
+    dateCompleted
+    timeOfCall
+    timePickedUp
+    timePickedUpSenderName
+    timeDroppedOff
+    timeDroppedOffRecipientName
+    timeCancelled
+    timeRejected
+    timeRiderHome
+    requesterContact {
+      name
+      telephoneNumber
+      mobileNumber
+      emailAddress
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      __typename
+    }
+    pickUpLocationId
+    dropOffLocationId
+    establishmentLocationId
+    pickUpLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    dropOffLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    establishmentLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    pickUpLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    dropOffLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    establishmentLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    riderResponsibility
+    assignees {
+      nextToken
+      startedAt
+      __typename
+    }
+    priority
+    deliverables {
+      nextToken
+      startedAt
+      __typename
+    }
+    comments {
+      nextToken
+      startedAt
+      __typename
+    }
+    status
+    isRiderUsingOwnVehicle
+    archived
+    pickUpSchedule {
+      relation
+      timePrimary
+      timeSecondary
+      __typename
+    }
+    dropOffSchedule {
+      relation
+      timePrimary
+      timeSecondary
+      __typename
+    }
+    updatedAt
+    _version
+    _deleted
+    _lastChangedAt
+    userCreatedTasksId
+    __typename
+  }
+}
+",
+      "variables": {
+        "input": {
+          "_version": 2,
+          "dropOffLocationDetails": {
+            "contact": null,
+            "line1": "line2",
+            "name": "drop off",
+            "town": "town",
+          },
+          "establishmentLocationDetails": {
+            "contact": {
+              "name": "contact name",
+              "telephoneNumber": "01234",
+            },
+            "googleMapsPlaceId": "placeId",
+            "line1": "line1",
+            "name": "pick up",
+            "postcode": "postcode",
+          },
+          "id": "task4",
+          "pickUpLocationDetails": {
+            "contact": {
+              "name": "contact name",
+              "telephoneNumber": "01234",
+            },
+            "googleMapsPlaceId": "placeId",
+            "line1": "line1",
+            "name": "pick up",
+            "postcode": "postcode",
+          },
+        },
+      },
+    },
+    "https://api.example.com/graphql",
+  ],
+  [
+    {
+      "query": "
+    query ListScheduledTasks($limit: Int, $nextToken: String) {
+        listScheduledTasks(limit: $limit, nextToken: $nextToken) {
+            items {
+                
+    id
+    _version
+    _deleted
+    pickUpLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+    dropOffLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+    establishmentLocation {
+        
+    name
+    contact {
+        name
+        telephoneNumber
+        mobileNumber
+        emailAddress
+        ward
+        line1
+        line2
+        line3
+        town
+        county
+        state
+        country
+        postcode
+        what3words
+    }
+    ward
+    line1
+    line2
+    line3
+    town
+    county
+    state
+    country
+    postcode
+    what3words
+    googleMapsPlaceId
+
+    }
+
+            }
+            nextToken
+        }
+    }
+",
+      "variables": {
+        "limit": 1000,
+        "nextToken": null,
+      },
+    },
+    "https://api.example.com/graphql",
+  ],
+  [
+    {
+      "query": "mutation UpdateScheduledTask(
+  $input: UpdateScheduledTaskInput!
+  $condition: ModelScheduledTaskConditionInput
+) {
+  updateScheduledTask(input: $input, condition: $condition) {
+    id
+    tenantId
+    createdBy {
+      id
+      username
+      cognitoId
+      tenantId
+      isPrimaryAdmin
+      displayName
+      name
+      roles
+      dateOfBirth
+      riderResponsibility
+      disabled
+      isBeingDeleted
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      __typename
+    }
+    requesterContact {
+      name
+      telephoneNumber
+      mobileNumber
+      emailAddress
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      __typename
+    }
+    cronExpression
+    pickUpLocationId
+    dropOffLocationId
+    establishmentLocationId
+    pickUpLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    dropOffLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    establishmentLocation {
+      id
+      tenantId
+      name
+      listed
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      disabled
+      googleMapsPlaceId
+      archived
+      createdAt
+      updatedAt
+      _version
+      _deleted
+      _lastChangedAt
+      userCreatedLocationsId
+      __typename
+    }
+    pickUpLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    dropOffLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    establishmentLocationDetails {
+      name
+      ward
+      line1
+      line2
+      line3
+      town
+      county
+      state
+      country
+      postcode
+      what3words
+      googleMapsPlaceId
+      __typename
+    }
+    priority
+    deliverables {
+      nextToken
+      startedAt
+      __typename
+    }
+    disabled
+    pickUpSchedule {
+      relation
+      timePrimary
+      timeSecondary
+      __typename
+    }
+    dropOffSchedule {
+      relation
+      timePrimary
+      timeSecondary
+      __typename
+    }
+    createdAt
+    updatedAt
+    _version
+    _deleted
+    _lastChangedAt
+    userCreatedScheduledTasksId
+    __typename
+  }
+}
+",
+      "variables": {
+        "input": {
+          "_version": 5,
+          "dropOffLocationDetails": {
+            "contact": null,
+            "line1": "line2",
+            "name": "drop off",
+            "town": "town",
+          },
+          "establishmentLocationDetails": null,
+          "id": "scheduledTask1",
+          "pickUpLocationDetails": null,
+        },
+      },
+    },
+    "https://api.example.com/graphql",
+  ],
+]
+`;

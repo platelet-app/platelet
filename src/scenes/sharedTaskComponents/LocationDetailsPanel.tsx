@@ -1,4 +1,5 @@
 import LocationDetailAndSelector from "./LocationDetailAndSelector";
+import { locationModelToLocationDetail } from "@platelet-app/core";
 import { GraphQLQuery } from "@aws-amplify/api";
 import React, { useEffect, useRef, useState } from "react";
 import { Divider, Paper, Skeleton, Stack, Typography } from "@mui/material";
@@ -19,6 +20,7 @@ import ConfirmationDialog from "../../components/ConfirmationDialog";
 import {
     DeleteLocationMutation,
     GetLocationQuery,
+    GetScheduledTaskQuery,
     GetTaskQuery,
     UpdateLocationMutation,
 } from "../../API";
@@ -93,7 +95,11 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
     const initialSetEdit = useRef(false);
     const errorMessage = "Sorry, an error occurred";
 
-    const hideScheduleDate = taskModel.name === "ScheduledTask";
+    const isScheduledTask = taskModel.name === "ScheduledTask";
+    const hideScheduleDate = isScheduledTask;
+    const detailsKey = `${locationKey}Details` as
+        | "pickUpLocationDetails"
+        | "dropOffLocationDetails";
 
     const { state: task } = useModelSubscription(taskModel, taskId);
     const schedule =
@@ -233,6 +239,20 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
         );
     };
 
+    // dual-write: keep the nested location details on the task in sync with the Location model
+    async function saveTaskLocationDetails(location: models.Location | null) {
+        if (!taskId) throw new Error("No task id");
+        // @ts-ignore
+        const existingTask = await DataStore.query(taskModel, taskId);
+        if (!existingTask) throw new Error("Task doesn't exist");
+        await DataStore.save(
+            taskModel.copyOf(existingTask, (updated) => {
+                // @ts-ignore
+                updated[detailsKey] = locationModelToLocationDetail(location);
+            })
+        );
+    }
+
     async function editPreset(additionalValues?: LocationType) {
         try {
             if (!taskId) throw new Error("No task id");
@@ -259,6 +279,9 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
                 taskModel.copyOf(result, (updated) => {
                     // @ts-ignore
                     updated[locationKey as keyof taskModel] = newLocation;
+                    // @ts-ignore
+                    updated[detailsKey] =
+                        locationModelToLocationDetail(newLocation);
                 })
             );
             return newLocation;
@@ -294,6 +317,9 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
                         taskModel.copyOf(result, (updated) => {
                             // @ts-ignore
                             updated[locationKey] = location;
+                            // @ts-ignore
+                            updated[detailsKey] =
+                                locationModelToLocationDetail(location);
                         })
                     );
                 }
@@ -309,6 +335,50 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
             currentlySelectedPreset.current = null;
         }
     }
+    // clear the location connection and nested details on the server
+    // using the queries for whichever model this panel is for
+    async function clearLocationOnServer() {
+        const variables = {
+            id: taskId,
+        };
+        let data: { id: string; _version?: number | null } | null | undefined;
+        if (isScheduledTask) {
+            const gqlClearResult = await API.graphql<
+                GraphQLQuery<GetScheduledTaskQuery>
+            >({
+                query: queries.getScheduledTask,
+                variables,
+            });
+            data = gqlClearResult.data?.getScheduledTask;
+        } else {
+            const gqlClearResult = await API.graphql<
+                GraphQLQuery<GetTaskQuery>
+            >({
+                query: queries.getTask,
+                variables,
+            });
+            data = gqlClearResult.data?.getTask;
+        }
+        if (!data) return false;
+        const { id, _version } = data;
+        await API.graphql(
+            graphqlOperation(
+                isScheduledTask
+                    ? mutations.updateScheduledTask
+                    : mutations.updateTask,
+                {
+                    input: {
+                        id,
+                        _version,
+                        [`${locationKey}Id`]: null,
+                        [detailsKey]: null,
+                    },
+                }
+            )
+        );
+        return true;
+    }
+
     async function clearLocation() {
         try {
             if (!taskId) throw new Error("No task id");
@@ -322,35 +392,20 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
                     existingLocation.id
                 );
                 if (currentLocation?.listed === 1) {
+                    const isOfflineOnly =
+                        process.env.REACT_APP_OFFLINE_ONLY === "true";
                     await DataStore.save(
                         taskModel.copyOf(result, (updated) => {
                             // @ts-ignore
                             updated[locationKey] = null;
+                            if (isOfflineOnly) {
+                                // @ts-ignore
+                                updated[detailsKey] = null;
+                            }
                         })
                     );
                     if (process.env.REACT_APP_OFFLINE_ONLY !== "true") {
-                        const variables = {
-                            id: taskId,
-                        };
-                        const gqlClearResult = await API.graphql<
-                            GraphQLQuery<GetTaskQuery>
-                        >({
-                            query: queries.getTask,
-                            variables,
-                        });
-                        const data = gqlClearResult.data?.getTask;
-                        if (data) {
-                            const { id, _version } = data;
-                            await API.graphql(
-                                graphqlOperation(mutations.updateTask, {
-                                    input: {
-                                        id,
-                                        _version,
-                                        [`${locationKey}Id`]: null,
-                                    },
-                                })
-                            );
-                        }
+                        await clearLocationOnServer();
                     }
                 } else {
                     // clear the fields for an unlisted location before deleting it
@@ -368,27 +423,8 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
                             )
                         );*/
                         if (process.env.REACT_APP_OFFLINE_ONLY !== "true") {
-                            const variables = {
-                                id: taskId,
-                            };
-                            const gqlClearResult = await API.graphql<
-                                GraphQLQuery<GetTaskQuery>
-                            >({
-                                query: queries.getTask,
-                                variables,
-                            });
-                            const data = gqlClearResult.data?.getTask;
-                            if (data) {
-                                const { id, _version } = data;
-                                await API.graphql(
-                                    graphqlOperation(mutations.updateTask, {
-                                        input: {
-                                            id,
-                                            _version,
-                                            [`${locationKey}Id`]: null,
-                                        },
-                                    })
-                                );
+                            const cleared = await clearLocationOnServer();
+                            if (cleared) {
                                 const getLocation = await API.graphql<
                                     GraphQLQuery<GetLocationQuery>
                                 >({
@@ -489,6 +525,9 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
                     );
                 }
             }
+            if (locationResult) {
+                await saveTaskLocationDetails(locationResult);
+            }
         } else {
             locationResult = await DataStore.save(
                 new models.Location({
@@ -507,6 +546,9 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
                     taskModel.copyOf(existingTask, (updated) => {
                         // @ts-ignore
                         updated[key] = locationResult;
+                        // @ts-ignore
+                        updated[detailsKey] =
+                            locationModelToLocationDetail(locationResult);
                     })
                 );
             }
@@ -552,6 +594,7 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
                                 }
                             )
                         );
+                        await saveTaskLocationDetails(locationResult);
                     }
                 }
             } else {
@@ -588,6 +631,9 @@ const LocationDetailsPanel = <T extends models.Task | models.ScheduledTask>({
                         taskModel.copyOf(existingTask, (updated) => {
                             // @ts-ignore
                             updated[key] = locationResult;
+                            // @ts-ignore
+                            updated[detailsKey] =
+                                locationModelToLocationDetail(locationResult);
                         })
                     );
                 }

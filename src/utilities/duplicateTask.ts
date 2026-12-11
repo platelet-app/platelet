@@ -1,6 +1,7 @@
 import { DataStore } from "aws-amplify";
 import _ from "lodash";
 import * as models from "../models";
+import { locationModelToLocationDetail } from "@platelet-app/core";
 
 const ignoredFields = [
     "id",
@@ -81,12 +82,21 @@ export default async function duplicateTask(
     }
     const date = new Date();
     const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const pickUpLocationDetails = locationModelToLocationDetail(pickUpLocation);
+    const dropOffLocationDetails =
+        locationModelToLocationDetail(dropOffLocation);
+    const establishmentLocationDetails = locationModelToLocationDetail(
+        establishmentLocation
+    );
     let newTaskData = new models.Task({
         ...rest,
         status: models.TaskStatus.NEW,
         pickUpLocation,
         dropOffLocation,
+        pickUpLocationDetails,
+        dropOffLocationDetails,
         establishmentLocation,
+        establishmentLocationDetails,
         tenantId,
         createdBy: author,
         dateCreated: today.toISOString().split("T")[0],
@@ -99,8 +109,11 @@ export default async function duplicateTask(
                 status: models.TaskStatus.ACTIVE,
                 pickUpLocation,
                 dropOffLocation,
+                pickUpLocationDetails,
+                dropOffLocationDetails,
                 riderResponsibility,
                 establishmentLocation,
+                establishmentLocationDetails,
                 tenantId,
                 createdBy: author,
                 dateCreated: today.toISOString().split("T")[0],

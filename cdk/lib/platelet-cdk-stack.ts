@@ -9,6 +9,8 @@ import { UserTakeOutDataStepFunction } from "./user-take-out-data-step-function-
 import { CypressTestRole } from "./cypress-test-role-construct";
 import { SSMParamsConstruct } from "./ssm-params-construct";
 import { RegisterTenantFunctionConstruct } from "./register-tenant-function-construct";
+import { ScheduledConstruct } from "./platelet-scheduled-construct";
+import { MigrationsConstruct } from "./platelet-migrations-construct";
 
 export class PlateletCdkStack extends cdk.Stack {
     constructor(scope: Construct, id: string, props: cdk.StackProps) {
@@ -97,12 +99,24 @@ export class PlateletCdkStack extends cdk.Stack {
             sesIdentity: SES,
         });
 
+        new ScheduledConstruct(this, "ScheduledConstruct", {
+            region: this.region,
+            graphQLEndpoint,
+            graphqlAppSync,
+        });
+
         if (this.node.tryGetContext("createCypressTestingRole") === "true") {
             new CypressTestRole(this, "CypressTestRole", {
                 appsyncId,
                 userPoolArn: userPool.userPoolArn,
             });
         }
+
+        new MigrationsConstruct(this, "MigrationsConstruct", {
+            region: this.region,
+            graphqlAppSync,
+            graphQLEndpoint,
+        });
 
         // output the SES identity ARN
         // this is needed for custom-policies.json in lambda functions

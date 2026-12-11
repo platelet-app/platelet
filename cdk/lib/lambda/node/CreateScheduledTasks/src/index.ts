@@ -1,20 +1,8 @@
-/* Amplify Params - DO NOT EDIT
-	API_PLATELET_GRAPHQLAPIENDPOINTOUTPUT
-	API_PLATELET_GRAPHQLAPIIDOUTPUT
-	ENV
-	REGION
-Amplify Params - DO NOT EDIT */
+import { request, errorCheck } from "@platelet-app/lambda";
+import { mutations } from "@platelet-app/graphql";
+import type { Location, Schedule, ScheduledTask } from "@platelet-app/types";
 
-/**
- * @type {import('@types/aws-lambda').APIGatewayProxyHandler}
- */
-
-const { request, errorCheck } = require("/opt/appSyncRequest");
-const {
-    createTask,
-    createLocation,
-    createDeliverable,
-} = require("/opt/graphql/mutations");
+const { createTask, createLocation, createDeliverable } = mutations;
 
 const listScheduledTasks = /* GraphQL */ `
     query ListScheduledTasks(
@@ -72,6 +60,7 @@ const listScheduledTasks = /* GraphQL */ `
                     country
                     postcode
                     what3words
+                    googleMapsPlaceId
                 }
                 dropOffLocation {
                     id
@@ -104,12 +93,40 @@ const listScheduledTasks = /* GraphQL */ `
                     country
                     postcode
                     what3words
+                    googleMapsPlaceId
                 }
                 establishmentLocation {
                     id
                     listed
-                    name
                     tenantId
+                    name
+                    contact {
+                        name
+                        telephoneNumber
+                        mobileNumber
+                        emailAddress
+                        ward
+                        line1
+                        line2
+                        line3
+                        town
+                        county
+                        state
+                        country
+                        postcode
+                        what3words
+                    }
+                    ward
+                    line1
+                    line2
+                    line3
+                    town
+                    county
+                    state
+                    country
+                    postcode
+                    what3words
+                    googleMapsPlaceId
                 }
                 deliverables {
                     items {
@@ -144,10 +161,10 @@ const listScheduledTasks = /* GraphQL */ `
     }
 `;
 
-const GRAPHQL_ENDPOINT = process.env.API_PLATELET_GRAPHQLAPIENDPOINTOUTPUT;
+const GRAPHQL_ENDPOINT = process.env.GRAPHQL_ENDPOINT || "";
 
 const getScheduledTasks = async () => {
-    const items = [];
+    const items: ScheduledTask[] = [];
     let nextToken = null;
     do {
         const variables = {
@@ -169,7 +186,7 @@ const getScheduledTasks = async () => {
     return items.flat();
 };
 
-const createUnlistedLocation = async (location) => {
+const createUnlistedLocation = async (location: Location) => {
     const variables = {
         input: {
             name: location.name,
@@ -184,6 +201,7 @@ const createUnlistedLocation = async (location) => {
             country: location.country,
             postcode: location.postcode,
             what3words: location.what3words,
+            googleMapsPlaceId: location.googleMapsPlaceId,
             tenantId: location.tenantId,
             listed: 0,
             archived: 0,
@@ -199,12 +217,46 @@ const createUnlistedLocation = async (location) => {
     return body?.data?.createLocation?.id;
 };
 
-const createSchedule = (schedule) => {
+// keep in sync with locationModelToLocationDetail in @platelet-app/core
+const taskLocationFields = [
+    "name",
+    "contact",
+    "ward",
+    "line1",
+    "line2",
+    "line3",
+    "town",
+    "county",
+    "state",
+    "country",
+    "postcode",
+    "what3words",
+    "googleMapsPlaceId",
+] as const;
+
+type TaskLocationDetail = Partial<
+    Pick<Location, (typeof taskLocationFields)[number]>
+>;
+
+// only keep the fields that are part of the TaskLocation input
+// so that model fields like id, listed and _version aren't sent
+const locationToTaskLocationDetail = (
+    location?: Location | null
+): TaskLocationDetail | null => {
+    if (!location) return null;
+    return Object.fromEntries(
+        taskLocationFields
+            .filter((field) => field in location)
+            .map((field) => [field, location[field]])
+    );
+};
+
+const createSchedule = (schedule?: Schedule | null) => {
     if (!schedule) return null;
     const { relation, timePrimary, timeSecondary } = schedule;
-    let timePrimaryResult = null;
-    let timeSecondaryResult = null;
-    let timePrimaryDate = new Date(timePrimary);
+    let timePrimaryResult: string | null = null;
+    let timeSecondaryResult: string | null = null;
+    let timePrimaryDate = new Date(timePrimary || "");
     if (timePrimary) {
         // we need timePrimary to start with today's date
         // but use the hours and minutes saved on the server
@@ -221,7 +273,7 @@ const createSchedule = (schedule) => {
         // add the difference to the new timePrimary that has today's date
         // then if the timeSecondary is the next day, it'll be accounted for
         const dateSecondaryUnixTime =
-            new Date(timePrimaryResult).getTime() + difference;
+            new Date(timePrimaryResult || "").getTime() + difference;
         timeSecondaryResult = new Date(dateSecondaryUnixTime).toISOString();
     }
     return {
@@ -231,7 +283,7 @@ const createSchedule = (schedule) => {
     };
 };
 
-const createNewTask = async (scheduledTask) => {
+const createNewTask = async (scheduledTask: ScheduledTask) => {
     const {
         priority,
         pickUpLocation,
@@ -243,9 +295,9 @@ const createNewTask = async (scheduledTask) => {
         pickUpSchedule,
         dropOffSchedule,
     } = scheduledTask;
-    let pickUpLocationId = null;
-    let dropOffLocationId = null;
-    let establishmentLocationId = null;
+    let pickUpLocationId: string | null = null;
+    let dropOffLocationId: string | null = null;
+    let establishmentLocationId: string | null = null;
     if (pickUpLocation?.listed === 1) {
         pickUpLocationId = pickUpLocation.id;
     } else if (pickUpLocation) {
@@ -283,6 +335,13 @@ const createNewTask = async (scheduledTask) => {
             pickUpLocationId,
             dropOffLocationId,
             establishmentLocationId,
+            // dual-write model and nested
+            pickUpLocationDetails: locationToTaskLocationDetail(pickUpLocation),
+            dropOffLocationDetails:
+                locationToTaskLocationDetail(dropOffLocation),
+            establishmentLocationDetails: locationToTaskLocationDetail(
+                establishmentLocation
+            ),
             dateCreated,
             pickUpSchedule: pickUpScheduleResult,
             dropOffSchedule: dropOffScheduleResult,
@@ -298,22 +357,22 @@ const createNewTask = async (scheduledTask) => {
     errorCheck(body);
     const taskId = body?.data?.createTask?.id;
 
-    const deliverableItems = deliverables.items;
-    const filterDeleted = deliverableItems.filter(
-        (deliverable) => !deliverable._deleted
+    const deliverableItems = deliverables?.items;
+    const filterDeleted = deliverableItems?.filter(
+        (deliverable) => !deliverable?._deleted
     );
-    if (filterDeleted.length > 0) {
+    if (filterDeleted?.length && filterDeleted?.length > 0) {
         await Promise.all(
             filterDeleted.map(async (deliverable) => {
                 const variables = {
                     input: {
                         taskDeliverablesId: taskId,
                         tenantId,
-                        count: deliverable.count,
+                        count: deliverable?.count,
                         deliverableTypeDeliverablesId:
-                            deliverable.deliverableTypeDeliverablesId,
+                            deliverable?.deliverableTypeDeliverablesId,
                         archived: 0,
-                        unit: deliverable.unit,
+                        unit: deliverable?.unit,
                     },
                 };
                 const deliverableResult = await request(
@@ -333,12 +392,12 @@ const createNewTask = async (scheduledTask) => {
     return body?.data?.createTask;
 };
 
-exports.handler = async (event) => {
+export const handler = async (event: any) => {
     console.log(`EVENT: ${JSON.stringify(event)}`);
     const scheduledTasks = await getScheduledTasks();
     const filtered = scheduledTasks.filter(
         (scheduledTask) =>
-            scheduledTask.disabled !== 1 && !scheduledTask._deleted
+            scheduledTask?.disabled !== 1 && !scheduledTask._deleted
     );
     console.log(`SCHEDULED TASKS: ${JSON.stringify(filtered)}`);
     const tasks = await Promise.all(
